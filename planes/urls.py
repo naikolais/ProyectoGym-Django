@@ -1,10 +1,14 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from . import views
+
 from rest_framework.authtoken.views import obtain_auth_token
 
 router = DefaultRouter()
 router.register(r'api/planes', views.PlanEntrenamientoViewSet)
+=======
+from django.contrib.auth.views import LoginView, LogoutView
+>>>>>>> b22839d (actualizado)
 
 urlpatterns = [
     # Rutas web del CRUD y públicas
@@ -22,4 +26,8 @@ urlpatterns = [
     path('', include(router.urls)),
     path('api/token/', obtain_auth_token, name='api_token_auth'),
     path('generar-token/', views.vista_obtener_token, name='vista_obtener_token'),
+=======
+    path('login/', LoginView.as_view(template_name='planes/login.html'), name='login'),
+    path('logout/', LogoutView.as_view(next_page='inicio'), name='logout'),
+>>>>>>> b22839d (actualizado)
 ]

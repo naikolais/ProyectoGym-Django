@@ -8,6 +8,7 @@ from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 from .decorators import sesion_valida_requerida
 from .forms import PlanEntrenamientoCrearForm, PlanEntrenamientoEditarForm
+
 from .models import PlanEntrenamiento, SesionUsuario
 from .serializers import PlanEntrenamientoSerializer
 
@@ -45,6 +46,9 @@ def cerrar_sesion(request):
         SesionUsuario.objects.filter(session_key=session_key).update(activa=False)
     logout(request)
     return redirect(settings.LOGIN_URL)
+=======
+from django.contrib.auth.views import LoginView, LogoutView
+>>>>>>> b22839d (actualizado)
 
 
 def inicio(request):

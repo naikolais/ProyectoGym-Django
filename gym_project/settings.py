@@ -106,6 +106,19 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/planes/'
 LOGOUT_REDIRECT_URL = '/'
+=======
+# Email
+# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+
+MAILERS = {
+    'default': {
+        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+    },
+}
+
+LOGIN_URL = '/login/'
+>>>>>>> b22839d (actualizado)
