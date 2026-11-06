@@ -1,0 +1,56 @@
+{% extends 'planes/base.html' %}
+
+{% block title %}Listado de Planes - FitGym{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>💪 Planes de Entrenamiento</h2>
+            <a href="{% url 'crear_plan' %}" class="btn btn-success">+ Nuevo Plan</a>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-body">
+                {% if planes %}
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Descripción</th>
+                                    <th>Duración (Semanas)</th>
+                                    <th>Precio</th>
+                                    <th>Nivel</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for plan in planes %}
+                                <tr>
+                                    <td class="fw-bold">{{ plan.nombre }}</td>
+                                    <td>{{ plan.descripcion }}</td>
+                                    <td>{{ plan.duracion_semanas }} sem.</td>
+                                    <td>${{ plan.precio }}</td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ plan.nivel }}</span>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'editar_plan' plan.id %}" class="btn btn-sm btn-primary">Editar</a>
+                                        <a href="{% url 'eliminar_plan' plan.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info text-center mb-0">
+                        No hay planes de entrenamiento registrados todavía. ¡Crea el primero!
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

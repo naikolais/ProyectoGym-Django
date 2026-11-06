@@ -121,4 +121,8 @@ MAILERS = {
 }
 
 LOGIN_URL = '/login/'
+<<<<<<< HEAD
 >>>>>>> b22839d (actualizado)
+=======
+LOGIN_REDIRECT_URL = '/planes/'
+>>>>>>> a974a09 (V2 DE LA APP)
