@@ -1,91 +1,90 @@
+from datetime import timedelta
+from django.conf import settings
+from django.contrib.auth import logout
+from django.contrib.auth.views import LoginView
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib import messages
-from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.decorators import login_required
-from .models import PlanEntrenamiento
-from .forms import PlanEntrenamientoCrearForm, PlanEntrenamientoEditarForm
+from django.utils import timezone
 from rest_framework import viewsets
-from rest_framework.permissions import IsAuthenticatedOrReadOnly
-from rest_framework.authentication import TokenAuthentication
+from rest_framework.permissions import IsAuthenticated
+from .decorators import sesion_valida_requerida
+from .forms import PlanEntrenamientoCrearForm, PlanEntrenamientoEditarForm
+from .models import PlanEntrenamiento, SesionUsuario
 from .serializers import PlanEntrenamientoSerializer
 
 
-# --- API REST VIEWS ---
-class PlanEntrenamientoViewSet(viewsets.ModelViewSet):
-    queryset = PlanEntrenamiento.objects.all().order_by('-fecha_creacion')
+class PlanViewSet(viewsets.ModelViewSet):
+    queryset = PlanEntrenamiento.objects.all()
     serializer_class = PlanEntrenamientoSerializer
-    # Requerimiento de Token y autenticación para la API
-    authentication_classes = [TokenAuthentication]
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [IsAuthenticated]
 
 
-# --- VISTAS WEB DEL CRUD Y PÚBLICAS ---
+class GymLoginView(LoginView):
+    template_name = 'planes/login.html'
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        if not self.request.session.session_key:
+            self.request.session.save()
+
+        expira_en = timezone.now() + timedelta(seconds=settings.SESSION_COOKIE_AGE)
+        SesionUsuario.objects.update_or_create(
+            usuario=self.request.user,
+            defaults={
+                'session_key': self.request.session.session_key,
+                'expira_en': expira_en,
+                'activa': True,
+            },
+        )
+        return response
+
+
+@sesion_valida_requerida
+def cerrar_sesion(request):
+    session_key = request.session.session_key
+    if session_key:
+        SesionUsuario.objects.filter(session_key=session_key).update(activa=False)
+    logout(request)
+    return redirect(settings.LOGIN_URL)
+
+
 def inicio(request):
-    total_planes = PlanEntrenamiento.objects.count()
-    return render(request, 'planes/inicio.html', {'total_planes': total_planes})
+    return render(request, 'planes/inicio.html')
 
 
 def listar_planes(request):
-    planes = PlanEntrenamiento.objects.all().order_by('-fecha_creacion')
-    return render(request, 'planes/listar.html', {'planes': planes})
+    planes = PlanEntrenamiento.objects.all()
+    return render(request, 'planes/listar_planes.html', {'planes': planes})
 
 
-@login_required(login_url='/login/')
+@sesion_valida_requerida
 def crear_plan(request):
     if request.method == 'POST':
         form = PlanEntrenamientoCrearForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(request, '¡El plan fue creado exitosamente!')
             return redirect('listar_planes')
     else:
         form = PlanEntrenamientoCrearForm()
-    return render(request, 'planes/crear.html', {'form': form})
+    return render(request, 'planes/crear_plan.html', {'form': form})
 
 
-@login_required(login_url='/login/')
+@sesion_valida_requerida
 def editar_plan(request, pk):
     plan = get_object_or_404(PlanEntrenamiento, pk=pk)
     if request.method == 'POST':
         form = PlanEntrenamientoEditarForm(request.POST, instance=plan)
         if form.is_valid():
             form.save()
-            messages.success(request, '¡El plan fue actualizado!')
             return redirect('listar_planes')
     else:
         form = PlanEntrenamientoEditarForm(instance=plan)
-    return render(request, 'planes/editar.html', {'form': form, 'plan': plan})
+    return render(request, 'planes/editar_plan.html', {'form': form, 'plan': plan})
 
 
-@login_required(login_url='/login/')
+@sesion_valida_requerida
 def eliminar_plan(request, pk):
     plan = get_object_or_404(PlanEntrenamiento, pk=pk)
     if request.method == 'POST':
         plan.delete()
-        messages.success(request, 'Plan eliminado correctamente.')
         return redirect('listar_planes')
-    return render(request, 'planes/eliminar.html', {'plan': plan})
-
-
-# --- VISTAS DE AUTENTICACIÓN WEB (LOGIN / LOGOUT) ---
-def login_view(request):
-    if request.method == 'POST':
-        user_name = request.POST.get('username')
-        pass_word = request.POST.get('password')
-        user = authenticate(request, username=user_name, password=pass_word)
-        if user is not None:
-            login(request, user)
-            messages.success(request, "¡Sesión iniciada correctamente!")
-            return redirect('listar_planes')
-        else:
-            messages.error(request, "Usuario o contraseña incorrectos.")
-    return render(request, 'planes/login.html')
-
-
-def logout_view(request):
-    logout(request)
-    messages.info(request, "Has cerrado sesión exitosamente.")
-    return redirect('inicio')
-
-def vista_obtener_token(request):
-    return render(request, 'planes/obtener_token.html')
+    return render(request, 'planes/eliminar_plan.html', {'plan': plan})
