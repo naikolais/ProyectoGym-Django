@@ -15,9 +15,6 @@ router.register(r'api/planes', views.PlanEntrenamientoViewSet)
 from django.contrib.auth.views import LoginView, LogoutView
 >>>>>>> b22839d (actualizado)
 
-router = DefaultRouter()
-router.register(r'planes', PlanViewSet, basename='plan-api')
-
 urlpatterns = [
 
     # Rutas web del CRUD y públicas
@@ -56,6 +53,6 @@ urlpatterns = [
     
     # API REST (Aquí está la clave: se incluye bajo el prefijo 'api/')
     path('api/', include('planes.urls')),
-] + router.urls
+]
 
 >>>>>>> 179b2ac (routers)
