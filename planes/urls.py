@@ -1,5 +1,10 @@
+
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
+=======
+from django.contrib import admin
+from django.urls import path, include
+>>>>>>> 179b2ac (routers)
 from . import views
 
 from rest_framework.authtoken.views import obtain_auth_token
@@ -10,13 +15,21 @@ router.register(r'api/planes', views.PlanEntrenamientoViewSet)
 from django.contrib.auth.views import LoginView, LogoutView
 >>>>>>> b22839d (actualizado)
 
+router = DefaultRouter()
+router.register(r'planes', PlanViewSet, basename='plan-api')
+
 urlpatterns = [
+
     # Rutas web del CRUD y públicas
+=======
+    # Rutas web principales
+>>>>>>> 179b2ac (routers)
     path('', views.inicio, name='inicio'),
     path('planes/', views.listar_planes, name='listar_planes'),
     path('planes/nuevo/', views.crear_plan, name='crear_plan'),
     path('planes/editar/<int:pk>/', views.editar_plan, name='editar_plan'),
     path('planes/eliminar/<int:pk>/', views.eliminar_plan, name='eliminar_plan'),
+
 
     # Rutas de Autenticación Web (Login y Logout)
     path('login/', views.login_view, name='login'),
@@ -31,3 +44,18 @@ urlpatterns = [
     path('logout/', LogoutView.as_view(next_page='inicio'), name='logout'),
 >>>>>>> b22839d (actualizado)
 ]
+=======
+    
+    
+    # Autenticación web
+    path('login/', LoginView.as_view(template_name='planes/login.html'), name='login'),
+    path('logout/', LogoutView.as_view(next_page='inicio'), name='logout'),
+    
+    # Panel de administración
+    path('admin/', admin.site.urls),
+    
+    # API REST (Aquí está la clave: se incluye bajo el prefijo 'api/')
+    path('api/', include('planes.urls')),
+] + router.urls
+
+>>>>>>> 179b2ac (routers)
