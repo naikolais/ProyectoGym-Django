@@ -9,56 +9,36 @@
 <body class="bg-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand text-warning fw-bold" href="{% url 'inicio' %}">🏋️‍♂️ FitGym System</a>
+            <a class="navbar-brand text-warning fw-bold text-nowrap" href="{% url 'inicio' %}">🏋️‍♂️ FitGym System</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-
-                <ul class="navbar-nav ms-auto align-items-center">
-=======
-                <!-- Enlaces principales (izquierda) -->
-                <ul class="navbar-nav me-auto">
->>>>>>> a974a09 (V2 DE LA APP)
-                    <li class="nav-item"><a class="nav-link" href="{% url 'inicio' %}">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'listar_planes' %}">Ver Planes</a></li>
-                    
+                <ul class="navbar-nav me-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link text-nowrap" href="{% url 'inicio' %}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-nowrap" href="{% url 'listar_planes' %}">Ver Planes</a>
+                    </li>
                     {% if user.is_authenticated %}
-                        <li class="nav-item"><a class="btn btn-warning ms-2 btn-sm" href="{% url 'crear_plan' %}">+ Nuevo Plan</a></li>
-                        <li class="nav-item ms-3">
-                            <span class="text-light small">👤 {{ user.username }}</span>
-                        </li>
                         <li class="nav-item">
-                            <form action="{% url 'logout' %}" method="post" class="d-inline ms-2">
-                                {% csrf_token %}
-                                <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar Sesión</button>
-                            </form>
-                        </li>
-                    {% else %}
-                        <li class="nav-item ms-2">
-                            <a class="btn btn-outline-warning btn-sm" href="{% url 'login' %}">Iniciar Sesión</a>
+                            <a class="btn btn-warning btn-sm text-nowrap ms-lg-2" href="{% url 'crear_plan' %}">+ Nuevo Plan</a>
                         </li>
                     {% endif %}
                 </ul>
 
-                <!-- Enlaces de autenticación (derecha) -->
-                <ul class="navbar-nav ms-auto align-items-lg-center">
+                <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
                     {% if user.is_authenticated %}
-                        <li class="nav-item">
-                            <span class="navbar-text me-3 text-light">Hola, {{ user.username }}</span>
-                        </li>
-                        <li class="nav-item">
-                            <form action="{% url 'logout' %}" method="post" class="d-inline">
-                                {% csrf_token %}
-                                <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar Sesión</button>
-                            </form>
-                        </li>
+                        <span class="navbar-text text-light text-nowrap py-0">Hola, <strong>{{ user.username }}</strong></span>
+                        <form action="{% url 'logout' %}" method="post" class="d-inline m-0">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger btn-sm text-nowrap">Cerrar Sesión</button>
+                        </form>
                     {% else %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'login' %}">Iniciar Sesión</a>
-                        </li>
+                        <a class="btn btn-outline-warning btn-sm text-nowrap" href="{% url 'login' %}">Iniciar Sesión</a>
                     {% endif %}
-                </ul>
+                </div>
             </div>
         </div>
     </nav>
