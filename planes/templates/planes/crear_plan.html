@@ -25,3 +25,16 @@
     </div>
 </div>
 {% endblock %}
+
+<script>
+document.querySelectorAll('.limite-digitos').forEach(function (input) {
+    const maxDigitos = parseInt(input.dataset.maxDigitos, 10);
+    input.addEventListener('input', function () {
+        let soloDigitos = this.value.replace(/\D/g, '');
+        if (soloDigitos.length > maxDigitos) {
+            soloDigitos = soloDigitos.slice(0, maxDigitos);
+        }
+        this.value = soloDigitos;
+    });
+});
+</script>

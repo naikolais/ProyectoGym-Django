@@ -1,0 +1,40 @@
+{% extends 'planes/base.html' %}
+
+{% block title %}Editar Plan de Entrenamiento{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-7">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4>✏️ Editar Plan: {{ plan.nombre }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'listar_planes' %}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('.limite-digitos').forEach(function (input) {
+    const maxDigitos = parseInt(input.dataset.maxDigitos, 10);
+    input.addEventListener('input', function () {
+        let soloDigitos = this.value.replace(/\D/g, '');
+        if (soloDigitos.length > maxDigitos) {
+            soloDigitos = soloDigitos.slice(0, maxDigitos);
+        }
+        this.value = soloDigitos;
+    });
+});
+</script>
+{% endblock %}

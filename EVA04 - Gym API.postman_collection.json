@@ -1,0 +1,63 @@
+{
+  "info": {
+    "_postman_id": "f94c0daf-6030-4949-a140-e0b6f0898e5a",
+    "name": "EVA04 - Gym API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60173082",
+    "_collection_link": "https://go.postman.co/collection/60173082-f94c0daf-6030-4949-a140-e0b6f0898e5a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"nico\",\r\n  \"password\": \"nico1346\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "{{base_url}}",
+      "value": ""
+    },
+    {
+      "key": "refresh_token",
+      "secret": true
+    },
+    {
+      "key": "access_token",
+      "secret": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{% extends 'planes/base.html' %}
+
+{% block title %}Eliminar Plan de Entrenamiento{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4>🗑️ Eliminar Plan de Entrenamiento</h4>
+            </div>
+            <div class="card-body">
+                <p>¿Seguro que deseas eliminar el plan <strong>{{ plan.nombre }}</strong>?</p>
+                <ul class="list-group mb-3">
+                    <li class="list-group-item"><strong>Duración:</strong> {{ plan.duracion_semanas }} semanas</li>
+                    <li class="list-group-item"><strong>Precio:</strong> ${{ plan.precio }}</li>
+                    <li class="list-group-item"><strong>Cupo máximo:</strong> {{ plan.cupo_maximo }}</li>
+                </ul>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'listar_planes' %}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
